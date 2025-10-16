@@ -55,7 +55,7 @@ class Idle:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        if get_time() - self.boy.wait_start_time > 2.0:
+        if get_time() - self.boy.wait_start_time > 5.0:
             #time out 이벤트 발생
             self.boy.state_machine.handle_state_event(('TIMEOUT', None))
 
