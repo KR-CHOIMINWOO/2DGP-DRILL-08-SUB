@@ -143,7 +143,6 @@ class Boy:
     def update(self):
         self.state_machine.update()
 
-
     def draw(self):
         self.state_machine.draw()
 
