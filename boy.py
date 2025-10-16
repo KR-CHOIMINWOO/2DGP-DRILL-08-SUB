@@ -93,12 +93,17 @@ class Auto_Run:
 
     def enter(self, e):
         self.boy.wait_start_time = get_time()
+        self.boy.dir = self.boy.face_dir = 1
         pass
     def exit(self, e):
         pass
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
+        if self.boy.x >= 800:
+            self.boy.dir = self.boy.face_dir = -1
+        elif self.boy.x <= 0:
+            self.boy.dir = self.boy.face_dir = 1
         self.boy.x += self.boy.dir * 5
         if get_time() - self.boy.wait_start_time > 5.0:
             self.boy.state_machine.handle_state_event(('TIMEOUT', None))
