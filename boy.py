@@ -101,7 +101,6 @@ class Auto_Run:
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 5
         if get_time() - self.boy.wait_start_time > 2.0:
-            # time out 이벤트 발생
             self.boy.state_machine.handle_state_event(('TIMEOUT', None))
 
     def draw(self):
@@ -127,9 +126,9 @@ class Boy:
             self.IDLE, #초기 상태
             {
                 self.SLEEP :  {space_down: self.IDLE},
-                self.IDLE  :  {right_up : self.RUN,left_up : self.RUN,left_down : self.RUN,right_down : self.RUN,time_out: self.SLEEP},
+                self.IDLE  :  {right_up : self.RUN,left_up : self.RUN,left_down : self.RUN,right_down : self.RUN,time_out: self.SLEEP, a_key : self.AUTO_RUN},
                 self.RUN : {left_down : self.IDLE,right_down : self.IDLE,right_up: self.IDLE, left_up: self.IDLE},
-                self.AUTO_RUN : {}
+                self.AUTO_RUN : {time_out : self.IDLE, right_up : self.RUN,left_up : self.RUN,left_down : self.RUN,right_down : self.RUN}
             }
         )
 
