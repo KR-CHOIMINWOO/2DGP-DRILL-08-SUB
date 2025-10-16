@@ -107,7 +107,7 @@ class Auto_Run:
             self.boy.dir = self.boy.face_dir = -1
         elif self.boy.x <= 0:
             self.boy.dir = self.boy.face_dir = 1
-        self.boy.x += self.boy.dir * 10
+        self.boy.x += self.boy.dir * 20
         if get_time() - self.boy.wait_start_time > 5.0:
             self.boy.state_machine.handle_state_event(('TIMEOUT', None))
 
